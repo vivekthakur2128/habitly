@@ -4,11 +4,285 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habitly</title>
+    <title>Habitly - Vivek Jadon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <h1>Habitly Vivek Jadon</h1>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-brand">
+                <h1 class="brand-title">Habitly - Vivek Jadon</h1>
+                <p class="date-subtitle">Thursday, December 10, 2026</p>
+            </div>
+            <button type="button" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+                <span aria-hidden="true">☀️</span>
+            </button>
+        </header>
+
+        <main class="app-main">
+            <!-- Quote Banner -->
+            <section class="quote-card" aria-label="Daily quote">
+                <blockquote class="quote-text">
+                    “Lead such a life, that, when you die, the people may mourn you, and while you are alive they long
+                    for your company.”
+                </blockquote>
+                <p class="quote-author">— Ali ibn Abi Talib (R.A)</p>
+            </section>
+
+            <!-- Summary Stats Row -->
+            <section class="stats-grid" aria-label="Habit summary statistics">
+                <div class="stat-card">
+                    <p class="stat-value">0/5</p>
+                    <p class="stat-label">Done today</p>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-value">0 days</p>
+                    <p class="stat-label">Best streak</p>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-value">0%</p>
+                    <p class="stat-label">Week rate</p>
+                </div>
+            </section>
+
+            <!-- Add a Habit -->
+            <section class="card add-habit-card" aria-labelledby="add-habit-heading">
+                <h2 id="add-habit-heading" class="section-title">Add a habit</h2>
+                <form class="add-habit-form" action="#" method="post">
+                    <input type="text" class="habit-input" placeholder="e.g. Stretch for 10 minutes"
+                        aria-label="Habit name">
+                    <button type="submit" class="btn-primary">Add habit</button>
+                </form>
+                <div class="emoji-picker" role="group" aria-label="Choose habit icon">
+                    <button type="button" class="emoji-option is-selected" aria-label="Water drop icon"
+                        aria-pressed="true">💧</button>
+                    <button type="button" class="emoji-option" aria-label="Books icon" aria-pressed="false">📚</button>
+                    <button type="button" class="emoji-option" aria-label="Runner icon" aria-pressed="false">🏃</button>
+                    <button type="button" class="emoji-option" aria-label="Meditation icon"
+                        aria-pressed="false">🧘</button>
+                    <button type="button" class="emoji-option" aria-label="Laptop icon" aria-pressed="false">💻</button>
+                    <button type="button" class="emoji-option" aria-label="Salad icon" aria-pressed="false">🥗</button>
+                    <button type="button" class="emoji-option" aria-label="Sleep icon" aria-pressed="false">😴</button>
+                    <button type="button" class="emoji-option" aria-label="Writing icon"
+                        aria-pressed="false">✍️</button>
+                </div>
+            </section>
+
+            <!-- Weekly Overview -->
+            <section class="card weekly-card" aria-labelledby="this-week-heading">
+                <h2 id="this-week-heading" class="section-title">This week</h2>
+                <div class="week-chart">
+                    <div class="day-column">
+                        <span class="day-percent">0%</span>
+                        <div class="day-bar-track" aria-hidden="true">
+                            <div class="day-bar-fill"></div>
+                        </div>
+                        <span class="day-label">Fri</span>
+                    </div>
+                    <div class="day-column">
+                        <span class="day-percent">0%</span>
+                        <div class="day-bar-track" aria-hidden="true">
+                            <div class="day-bar-fill"></div>
+                        </div>
+                        <span class="day-label">Sat</span>
+                    </div>
+                    <div class="day-column">
+                        <span class="day-percent">0%</span>
+                        <div class="day-bar-track" aria-hidden="true">
+                            <div class="day-bar-fill"></div>
+                        </div>
+                        <span class="day-label">Sun</span>
+                    </div>
+                    <div class="day-column">
+                        <span class="day-percent">0%</span>
+                        <div class="day-bar-track" aria-hidden="true">
+                            <div class="day-bar-fill"></div>
+                        </div>
+                        <span class="day-label">Mon</span>
+                    </div>
+                    <div class="day-column">
+                        <span class="day-percent">0%</span>
+                        <div class="day-bar-track" aria-hidden="true">
+                            <div class="day-bar-fill"></div>
+                        </div>
+                        <span class="day-label">Tue</span>
+                    </div>
+                    <div class="day-column">
+                        <span class="day-percent">0%</span>
+                        <div class="day-bar-track" aria-hidden="true">
+                            <div class="day-bar-fill"></div>
+                        </div>
+                        <span class="day-label">Wed</span>
+                    </div>
+                    <div class="day-column is-today">
+                        <span class="day-percent">0%</span>
+                        <div class="day-bar-track" aria-hidden="true">
+                            <div class="day-bar-fill"></div>
+                        </div>
+                        <span class="day-label">Thu</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Your Habits Grid -->
+            <section class="habits-section" aria-labelledby="your-habits-heading">
+                <div class="habits-header">
+                    <h2 id="your-habits-heading" class="section-title">Your habits</h2>
+                    <div class="filter-pills" role="group" aria-label="Filter habits">
+                        <button type="button" class="filter-pill is-active" aria-pressed="true">All</button>
+                        <button type="button" class="filter-pill" aria-pressed="false">Done today</button>
+                        <button type="button" class="filter-pill" aria-pressed="false">Pending</button>
+                    </div>
+                </div>
+
+                <div class="habits-grid">
+                    <article class="habit-card">
+                        <div class="habit-card-top">
+                            <div class="habit-meta">
+                                <div class="habit-icon" aria-hidden="true">💧</div>
+                                <div class="habit-info">
+                                    <h3 class="habit-name">Drink water</h3>
+                                    <p class="habit-streak">🔥 <strong>0</strong> day streak</p>
+                                </div>
+                            </div>
+                            <button type="button" class="delete-btn" aria-label="Delete Drink water">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4h8v2" />
+                                    <path d="M19 6l-1 14H6L5 6" />
+                                    <path d="M10 11v6" />
+                                    <path d="M14 11v6" />
+                                </svg>
+                            </button>
+                        </div>
+                        <button type="button" class="mark-done-btn">
+                            <span class="check-circle" aria-hidden="true"></span>
+                            <span>Mark as done</span>
+                        </button>
+                    </article>
+
+                    <article class="habit-card">
+                        <div class="habit-card-top">
+                            <div class="habit-meta">
+                                <div class="habit-icon" aria-hidden="true">📚</div>
+                                <div class="habit-info">
+                                    <h3 class="habit-name">Read 20 pages</h3>
+                                    <p class="habit-streak">🔥 <strong>0</strong> day streak</p>
+                                </div>
+                            </div>
+                            <button type="button" class="delete-btn" aria-label="Delete Read 20 pages">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4h8v2" />
+                                    <path d="M19 6l-1 14H6L5 6" />
+                                    <path d="M10 11v6" />
+                                    <path d="M14 11v6" />
+                                </svg>
+                            </button>
+                        </div>
+                        <button type="button" class="mark-done-btn">
+                            <span class="check-circle" aria-hidden="true"></span>
+                            <span>Mark as done</span>
+                        </button>
+                    </article>
+
+                    <article class="habit-card">
+                        <div class="habit-card-top">
+                            <div class="habit-meta">
+                                <div class="habit-icon" aria-hidden="true">🏃</div>
+                                <div class="habit-info">
+                                    <h3 class="habit-name">Morning run</h3>
+                                    <p class="habit-streak">🔥 <strong>0</strong> day streak</p>
+                                </div>
+                            </div>
+                            <button type="button" class="delete-btn" aria-label="Delete Morning run">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4h8v2" />
+                                    <path d="M19 6l-1 14H6L5 6" />
+                                    <path d="M10 11v6" />
+                                    <path d="M14 11v6" />
+                                </svg>
+                            </button>
+                        </div>
+                        <button type="button" class="mark-done-btn">
+                            <span class="check-circle" aria-hidden="true"></span>
+                            <span>Mark as done</span>
+                        </button>
+                    </article>
+
+                    <article class="habit-card">
+                        <div class="habit-card-top">
+                            <div class="habit-meta">
+                                <div class="habit-icon" aria-hidden="true">🧘</div>
+                                <div class="habit-info">
+                                    <h3 class="habit-name">Meditate</h3>
+                                    <p class="habit-streak">🔥 <strong>0</strong> day streak</p>
+                                </div>
+                            </div>
+                            <button type="button" class="delete-btn" aria-label="Delete Meditate">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4h8v2" />
+                                    <path d="M19 6l-1 14H6L5 6" />
+                                    <path d="M10 11v6" />
+                                    <path d="M14 11v6" />
+                                </svg>
+                            </button>
+                        </div>
+                        <button type="button" class="mark-done-btn">
+                            <span class="check-circle" aria-hidden="true"></span>
+                            <span>Mark as done</span>
+                        </button>
+                    </article>
+
+                    <article class="habit-card">
+                        <div class="habit-card-top">
+                            <div class="habit-meta">
+                                <div class="habit-icon" aria-hidden="true">💻</div>
+                                <div class="habit-info">
+                                    <h3 class="habit-name">Code for 1 hour</h3>
+                                    <p class="habit-streak">🔥 <strong>0</strong> day streak</p>
+                                </div>
+                            </div>
+                            <button type="button" class="delete-btn" aria-label="Delete Code for 1 hour">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4h8v2" />
+                                    <path d="M19 6l-1 14H6L5 6" />
+                                    <path d="M10 11v6" />
+                                    <path d="M14 11v6" />
+                                </svg>
+                            </button>
+                        </div>
+                        <button type="button" class="mark-done-btn">
+                            <span class="check-circle" aria-hidden="true"></span>
+                            <span>Mark as done</span>
+                        </button>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                Built with the CodGen Frontend Internship |
+                <a href="https://codgen.in" target="_blank" rel="noopener noreferrer">codgen.in</a>
+            </p>
+            <button type="button" class="reset-link">Reset demo data</button>
+        </footer>
+    </div>
 </body>
 
 </html>
