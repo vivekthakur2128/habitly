@@ -218,8 +218,8 @@
   // Streak & Summary Calculations
   // --------------------------------------------------------------------------
 
-  function getCurrentStreak(completedDates) {
-    if (!completedDates.length) {
+  function calculateStreak(completedDates) {
+    if (!Array.isArray(completedDates) || completedDates.length === 0) {
       return 0;
     }
 
@@ -240,39 +240,13 @@
     return streak;
   }
 
-  function getLongestStreak(completedDates) {
-    if (!completedDates.length) {
-      return 0;
-    }
-
-    const uniqueSorted = [...new Set(completedDates)].sort();
-    let best = 1;
-    let current = 1;
-
-    for (let i = 1; i < uniqueSorted.length; i += 1) {
-      const prev = new Date(`${uniqueSorted[i - 1]}T00:00:00`);
-      const curr = new Date(`${uniqueSorted[i]}T00:00:00`);
-      const diffDays = Math.round((curr - prev) / 86400000);
-
-      if (diffDays === 1) {
-        current += 1;
-        if (current > best) {
-          best = current;
-        }
-      } else {
-        current = 1;
-      }
-    }
-    return best;
-  }
-
   function renderSummaryStats(habitsList) {
     const todayKey = getTodayKey();
     const total = habitsList.length;
     const doneToday = habitsList.filter((h) => h.completedDates.includes(todayKey)).length;
 
     const bestStreak = habitsList.reduce((max, habit) => {
-      return Math.max(max, getLongestStreak(habit.completedDates));
+      return Math.max(max, calculateStreak(habit.completedDates));
     }, 0);
 
     let weekRate = 0;
@@ -427,7 +401,7 @@
 
     filteredHabits.forEach((habit) => {
       const isDoneToday = habit.completedDates.includes(todayKey);
-      const streakCount = getCurrentStreak(habit.completedDates);
+      const streakCount = calculateStreak(habit.completedDates);
 
       const card = document.createElement("article");
       card.className = isDoneToday ? "habit-card is-done" : "habit-card";

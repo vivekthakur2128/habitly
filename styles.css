@@ -443,6 +443,10 @@ a:hover {
   transition: height 0.25s ease;
 }
 
+.day-column.is-today .day-bar-track {
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
 .day-column.is-today .day-bar-fill {
   min-height: 3px;
 }
@@ -452,6 +456,7 @@ a:hover {
   color: var(--text-muted);
 }
 
+.day-column.is-today .day-percent,
 .day-column.is-today .day-label {
   color: var(--accent);
   font-weight: 600;
